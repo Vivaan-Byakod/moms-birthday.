@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Mom</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --color-bg: #f7f6f2;
+      --color-surface: #f9f8f5;
+      --color-surface-2: #ffffff;
+      --color-border: #d4d1ca;
+      --color-text: #28251d;
+      --color-text-muted: #6f6b63;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-highlight: #dcebea;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.9rem;
+      --radius-lg: 1.25rem;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
+      --font-body: 'Satoshi', system-ui, sans-serif;
+      --font-display: 'Boska', Georgia, serif;
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1c1b19;
+      --color-surface-2: #23211f;
+      --color-border: #393836;
+      --color-text: #ece7df;
+      --color-text-muted: #b3aba0;
+      --color-primary: #63b6bc;
+      --color-primary-hover: #83cfd4;
+      --color-primary-highlight: #233638;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at top right, var(--color-primary-highlight), transparent 28%),
+        var(--color-bg);
+    }
+    img, svg { display: block; max-width: 100%; }
+    button, a { font: inherit; }
+    .container {
+      width: min(1120px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+    .skip-link {
+      position: absolute; left: -999px; top: 1rem;
+      background: var(--color-primary); color: white; padding: 0.7rem 1rem; border-radius: var(--radius-sm);
+    }
+    .skip-link:focus { left: 1rem; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--color-bg) 86%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--space-4); padding: 0.9rem 0;
+    }
+    .brand { display: flex; align-items: center; gap: 0.8rem; font-weight: 700; }
+    .brand svg { width: 2.2rem; height: 2.2rem; color: var(--color-primary); }
+    .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .theme-toggle, .pill-btn {
+      border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+      background: var(--color-surface);
+      color: var(--color-text);
+      border-radius: 999px;
+      padding: 0.75rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .hero {
+      padding: clamp(4rem, 8vw, 7rem) 0 clamp(2.5rem, 7vw, 5rem);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-8);
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 0.5rem;
+      background: var(--color-primary-highlight);
+      color: var(--color-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      margin-bottom: var(--space-4);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      max-width: 12ch;
+      margin-bottom: var(--space-4);
+    }
+    .hero p {
+      color: var(--color-text-muted);
+      max-width: 58ch;
+      margin-bottom: var(--space-6);
+    }
+    .hero-card {
+      background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-md);
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+    .stat {
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--color-bg);
+      border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+    }
+    .stat strong { display: block; font-size: var(--text-lg); }
+    section {
+      padding: clamp(2.5rem, 6vw, 5rem) 0;
+    }
+    .section-head { margin-bottom: var(--space-6); }
+    .section-head h2 {
+      font-size: var(--text-xl);
+      font-family: var(--font-display);
+      margin-bottom: 0.45rem;
+    }
+    .section-head p { color: var(--color-text-muted); max-width: 60ch; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+    .card {
+      background: var(--color-surface);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+    }
+    .card h3 { font-size: var(--text-lg); margin-bottom: 0.5rem; }
+    .card p, .timeline p, .note, .memory-item p { color: var(--color-text-muted); }
+    .timeline {
+      display: grid;
+      gap: var(--space-4);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: var(--space-4);
+      align-items: start;
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    }
+    .timeline-item span {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+    .memory-wall {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+    .memory-item {
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .quote {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      line-height: 1.1;
+      max-width: 20ch;
+    }
+    .audio-box {
+      display: grid;
+      gap: var(--space-4);
+      align-items: center;
+      grid-template-columns: 1fr auto;
+    }
+    .cta {
+      text-align: center;
+      background: var(--color-surface);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      border-radius: 2rem;
+      padding: clamp(2rem, 5vw, 4rem);
+      box-shadow: var(--shadow-md);
+    }
+    .cta h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      margin-bottom: 0.6rem;
+    }
+    footer {
+      padding: var(--space-8) 0 var(--space-12);
+      color: var(--color-text-muted);
+      text-align: center;
+      font-size: var(--text-sm);
+    }
+    .note {
+      font-size: var(--text-sm);
+      margin-top: var(--space-3);
+    }
+    @media (max-width: 850px) {
+      .hero-grid, .grid-3, .memory-wall, .audio-box, .timeline-item {
+        grid-template-columns: 1fr;
+      }
+      h1 { max-width: 100%; }
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" fill="none" aria-label="Birthday logo">
+          <path d="M32 57C21 49 12 41 12 28C12 20 18 14 26 14C30 14 34 16 36.5 20C39 16 43 14 47 14C55 14 61 20 61 28C61 41 52 49 41 57L36.5 60L32 57Z" stroke="currentColor" stroke-width="3"/>
+          <path d="M32 20V7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M27 10L32 4L37 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div>MomOS</div>
+          <div style="font-size:var(--text-xs); color:var(--color-text-muted); font-weight:500;">birthday tribute site</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="pill-btn" href="#memories">Memories</a>
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Tribute To The GOAT</div>
+          <h1>Happy Birthday, Mom.</h1>
+          <p>
+            A small gift that  is incomparable to the things u do  for us, although we never do our most but u  always have. Thank U For That.
+          </p>
+          <a class="pill-btn" href="#letter" style="display:inline-flex; align-items:center; justify-content:center; background:var(--color-primary); color:white; border-color:transparent;">Open your birthday note</a>
+        </div>
+        <div class="hero-card">
+          <div class="section-head" style="margin-bottom:1rem;">
+            <h2 style="font-size:var(--text-lg); font-family:var(--font-body);">Built By Love and a little tech tbh</h2>
+            <p> My Depiction of My Perfect Mother </p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><strong>Infinite</strong><span>Care level</span></div>
+            <div class="stat"><strong>24/7</strong><span>Support mode</span></div>
+            <div class="stat"><strong>100%</strong><span>Patience power</span></div>
+            <div class="stat"><strong>Understanding Potential</strong><span>Goated</span></div>
+          </div>
+          <p class="note"> This is a small gesture for the things done for me and my sister, even tho she couldn't make it she is here with us in our hearts, (not dead, but in America.)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reasons">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why you are amazing</h2>
+          <p>You always said failure is a key to success and because of that, I shall alwyas strive for greatness, for U.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>You always show up</h3>
+            <p>You never care for ur personal wellbeing but always of others, thats why u always show up, not only for me but for everyone around u.</p>
+          </article>
+          <article class="card">
+            <h3>You keep everything together</h3>
+            <p>Ur like the glue that holds the family together, even if we may not notice ur actions on a daily basis, we are thankful for u.</p>
+          </article>
+          <article class="card">
+            <h3>You make the house feel like home </h3>
+            <p>Your presence alone can make a difficult day feel lighter and our moods brighter (spitting some bars lowkey.)</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories">
+      <div class="container">
+        <div class="section-head">
+          <h2>Memory timeline</h2>
+          <p>Our shared memories together.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span>Fondest Memory</span>
+            <div>
+              <h3>The Time I got hurt and didnt come home.</h3>
+              <p>This was when i was still little but i had gotten hurt and because u dont like blood or treating it, i was scared that u would scold me, so i didnt come up for a while until priyanka didi approached me and took me home and u had asked what happened and she said  that i hurt my self but was a little scared of coming home because u might have gotten a bit mad</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span>Fonder Memory</span>
+            <div>
+              <h3>The Photoshoot: Reframed</h3>
+              <p>All Our childhood, both my sister and mother are so worried about photos that they forgtet to lve in the moment, and i have always hated not living in the moment but after a little time wondering,  this makes me realise  that photos are a good thing for memories and i never wandered that far but it does take some time to realise ur own mistakes.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span>Fond Memory</span>
+            <div>
+              <h3>The Waterpark</h3>
+              <p>This may not be a very fond memory, but it was for me and for that,  my very first waterpark with my mother was a literal blast, even tho she didnt come on many rides, but the thought of coming was enough to make me a happy guy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter">
+      <div class="container memory-wall">
+        <article class="card memory-item">
+          <div>
+            <div class="section-head" style="margin-bottom:1rem;">
+              <h2 style="font-size:var(--text-lg);">Birthday letter</h2>
+              <p>A letter to the creator of the creator of the website.</p>
+            </div>
+            <p>
+              Dear Mom, thank u for everything u do that often goes unnoticed. U have done so much for me, and I am really lucky to have u.Even if the words I say may not be enough just know whatever u do always has a way of coming back to u  and all ur love and gratitude will come back to u ten-fold.
+            </p>
+          </div>
+          <p class="note">What U Put Into The World Always Has A Way Of Coming Back To U.</p>
+        </article>
+
+        <article class="card memory-item">
+          <div>
+            <div class="section-head" style="margin-bottom:1rem;">
+              <h2 style="font-size:var(--text-lg);">Favorite quote</h2>
+              <p>Here are some quotes that reminds me of u.</p>
+            </div>
+            <p class="quote">“Home feels better because of you.”</p>
+            <p class="quote">"U make a house feel like a home”</p>
+            <p class="quote">“Ur always going to be my Backbone.”</p>
+          </div>
+          <p class="note">There aren't words in the dictionary made for the love I feel  for u (still discovering tho*)</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container cta">
+        <h2>One small site. One big thank you.</h2>
+        <p class="note" style="max-width:60ch; margin-inline:auto; font-size:var(--text-base); color:var(--color-text-muted);">
+         As Drake famously said "She say, "Do you love me?" I tell her, "Only partly
+I only love my bed and my mama, I'm sorry".
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made by urs truly, with gratitude, effort, and a little bit of code.
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const button = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      button.textContent = theme === 'dark' ? '☀️' : '🌙';
+      button.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        button.textContent = theme === 'dark' ? '☀️' : '🌙';
+      });
+    }());
+  </script>
+</body>
+</html>
